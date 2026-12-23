@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Tracker - Personal Finance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            background: #f4f9ff;
+            color: #102347;
+        }
+
+        /* HEADER */
+        .header {
+            width: 100%;
+            min-height: 82px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6%;
+            box-shadow: 0 3px 15px rgba(0, 50, 120, 0.08);
+        }
+
+        /* LOGO */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #1688f8, #073c91);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0, 90, 200, 0.25);
+        }
+
+        .brand-name {
+            font-size: 30px;
+            font-weight: 700;
+            color: #102347;
+        }
+
+        .brand-subtitle {
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #1688f8;
+        }
+
+        /* NAVIGATION */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 17px;
+            font-weight: 600;
+            padding: 10px 4px;
+            transition: 0.2s;
+        }
+
+        .nav a:hover {
+            color: #087cf0;
+        }
+
+        .nav .active {
+            color: #087cf0;
+            border-bottom: 3px solid #087cf0;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 495px;
+            padding: 70px 7%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #dff2ff, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .eyebrow {
+            color: #087cf0;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            line-height: 1.1;
+            color: #102347;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #087cf0;
+        }
+
+        .hero-text {
+            max-width: 750px;
+            color: #5b6f8b;
+            font-size: 21px;
+            line-height: 1.9;
+        }
+
+        /* MAIN SECTION */
+        .main-section {
+            max-width: 1450px;
+            margin: auto;
+            padding: 70px 35px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 40px;
+            color: #102347;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 19px;
+        }
+
+        /* FINANCE CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 24px;
+        }
+
+        .card-link:focus-visible {
+            outline: 3px solid #1688f8;
+            outline-offset: 4px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            min-height: 310px;
+            height: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(0, 45, 100, 0.08);
+            border-bottom: 6px solid #1688f8;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card-link:hover .card {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0, 60, 140, 0.14);
+        }
+
+        .card.green {
+            border-bottom-color: #22c55e;
+        }
+
+        .card.red {
+            border-bottom-color: #ef4444;
+        }
+
+        .card.yellow {
+            border-bottom-color: #f59e0b;
+        }
+
+        .card.purple {
+            border-bottom-color: #8b5cf6;
+        }
+
+        /* CARD ICONS */
+        .card-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: #e5f3ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            font-size: 25px;
+            color: #102347;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .card-action {
+            display: inline-block;
+            margin-top: 18px;
+            color: #087cf0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .card.green .card-action {
+            color: #16a34a;
+        }
+
+        /* BACK TO DASHBOARD BUTTON */
+        .button-area {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .dashboard-button {
+            display: inline-block;
+            padding: 17px 40px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1688f8, #075bd4);
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: bold;
+            box-shadow: 0 7px 20px rgba(0, 90, 210, 0.22);
+            transition: 0.2s;
+        }
+
+        .dashboard-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 90, 210, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* TABLET RESPONSIVE DESIGN */
+        @media (max-width: 1000px) {
+            .header {
+                padding: 15px 4%;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .brand-name {
+                font-size: 25px;
+            }
+
+            .nav {
+                gap: 16px;
+            }
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+        @media (max-width: 650px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav {
+                width: 100%;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav a {
+                font-size: 14px;
+            }
+
+            .brand-name {
+                font-size: 23px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+                letter-spacing: 3px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-text {
+                font-size: 17px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .main-section {
+                padding: 45px 18px;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .section-heading p {
+                font-size: 16px;
+            }
+
+            .card {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="logo">₹</div>
+            <div>
+                <div class="brand-name">Money Tracker</div>
+                <div class="brand-subtitle">PERSONAL FINANCE</div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+            <a href="{% url 'dashboard' %}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{% url 'personal_finance' %}" class="active">
+                📊 Personal Finance
+            </a>
+
+            <a href="{% url 'logout' %}">
+                ⇥ Logout
+            </a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">PERSONAL FINANCE</div>
+
+            <h1>
+                Take Control of
+                <br>
+                <span>Your Money</span>
+            </h1>
+
+            <p class="hero-text">
+                Personal finance is the process of managing your
+                income, expenses, savings and financial goals.
+                Money Tracker helps you understand where your
+                money goes and manage your finances effectively.
+            </p>
+        </div>
+    </section>
+
+    <!-- PERSONAL FINANCE AREAS -->
+    <section class="main-section">
+        <div class="section-heading">
+            <div class="eyebrow">KEY AREAS</div>
+            <h2>Important Areas of Personal Finance</h2>
+            <p>Manage the important parts of your financial life.</p>
+        </div>
+
+        <!-- FINANCE CARDS -->
+        <div class="cards">
+
+            <!-- EXPENSES CARD -->
+            <a href="{% url 'dashboard' %}" class="card-link">
+                <div class="card red">
+                    <div class="card-icon">💸</div>
+                    <h3>Expenses</h3>
+                    <p>
+                        Record and monitor your spending.
+                        Understand where your money goes
+                        and manage your daily expenses.
+                    </p>
+                    <span class="card-action">
+                        Manage Expenses →
+                    </span>
+                </div>
+            </a>
+
+            <!-- INCOME CARD -->
+            <a href="{% url 'income' %}" class="card-link">
+                <div class="card green">
+                    <div class="card-icon">💰</div>
+                    <h3>Income</h3>
+                    <p>
+                        Track the money you receive from salary,
+                        freelance work, business and other sources.
+                    </p>
+                    <span class="card-action">
+                        Manage Income →
+                    </span>
+                </div>
+            </a>
+
+            <!-- BUDGETING CARD -->
+            <a href="{% url 'budgeting' %}" class="card-link">
+                <div class="card yellow">
+                    <div class="card-icon">📊</div>
+                    <h3>Budgeting</h3>
+                    <p>
+                        Plan your monthly spending, set limits
+                        for different categories and keep
+                        your expenses under control.
+                    </p>
+                    <span class="card-action">
+                        Manage Budget →
+                    </span>
+                </div>
+            </a>
+
+            <!-- SAVINGS CARD -->
+            <a href="{% url 'savings' %}" class="card-link">
+                <div class="card green">
+                    <div class="card-icon">🐷</div>
+                    <h3>Savings</h3>
+                    <p>
+                        Build a regular saving habit and
+                        set aside money for emergencies
+                        and future needs.
+                    </p>
+                    <span class="card-action">
+                        Manage Savings →
+                    </span>
+                </div>
+            </a>
+
+            <!-- FINANCIAL GOALS CARD -->
+            <a href="{% url 'financial_goals' %}" class="card-link">
+                <div class="card purple">
+                    <div class="card-icon">🎯</div>
+                    <h3>Financial Goals</h3>
+                    <p>
+                        Set financial targets, plan for
+                        future purchases and track your
+                        progress towards your goals.
+                    </p>
+                    <span class="card-action">
+                        Manage Financial Goals →
+                    </span>
+                </div>
+            </a>
+
+            <!-- FINANCIAL ANALYSIS CARD -->
+            <a href="{% url 'financial_analysis' %}" class="card-link">
+                <div class="card blue">
+                    <div class="card-icon">📊</div>
+                    <h3>Financial Analysis</h3>
+                    <p>
+                        Analyze your income and expenses,
+                        understand your spending habits,
+                        and track your financial progress.
+                    </p>
+                    <span class="card-action">
+                        View Financial Analysis →
+                    </span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- BACK TO DASHBOARD -->
+        <div class="button-area">
+            <a href="{% url 'dashboard' %}" class="dashboard-button">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Money Tracker. Manage your money wisely.</p>
+    </footer>
+
+</body>
+</html>

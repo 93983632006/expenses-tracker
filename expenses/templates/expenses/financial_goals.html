@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Money Tracker - Financial Goals</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9ff;
+            color: #102347;
+        }
+
+        header {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 15px rgba(0, 50, 120, 0.08);
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #087cf0;
+            font-weight: 600;
+        }
+
+        .hero {
+            padding: 45px 7%;
+            background: linear-gradient(120deg, #e8e1ff, #ffffff);
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            margin-bottom: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 45, 100, 0.07);
+        }
+
+        h2 {
+            margin-bottom: 22px;
+            font-size: 25px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .errors {
+            color: #dc2626;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #087cf0;
+            color: white;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .goal-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .goal-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .goal-description {
+            color: #64748b;
+            margin-bottom: 18px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .amount-label {
+            color: #64748b;
+        }
+
+        .amount-value {
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #22c55e;
+            border-radius: 20px;
+        }
+
+        .progress-text {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .goal-actions form {
+            margin: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .back-area {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 9px;
+            background: #087cf0;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: white;
+            padding: 22px;
+            text-align: center;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .form-grid,
+            .goal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">₹ Money Tracker</div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'personal_finance' %}">Personal Finance</a>
+            <a href="{% url 'savings' %}">Savings</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>🎯 Financial Goals</h1>
+        <p>
+            Set your financial targets, track your savings,
+            and work towards achieving your dreams.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <!-- SUCCESS MESSAGES -->
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- ADD / EDIT GOAL FORM -->
+        <section class="panel">
+            <h2>
+                {% if editing %}
+                    Edit Financial Goal
+                {% else %}
+                    Create a Financial Goal
+                {% endif %}
+            </h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="{{ form.goal_name.id_for_label }}">
+                            Goal Name
+                        </label>
+                        {{ form.goal_name }}
+                        <div class="errors">
+                            {{ form.goal_name.errors }}
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.target_amount.id_for_label }}">
+                            Target Amount (₹)
+                        </label>
+                        {{ form.target_amount }}
+                        <div class="errors">
+                            {{ form.target_amount.errors }}
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.current_amount.id_for_label }}">
+                            Current Savings (₹)
+                        </label>
+                        {{ form.current_amount }}
+                        <div class="errors">
+                            {{ form.current_amount.errors }}
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.target_date.id_for_label }}">
+                            Target Date
+                        </label>
+                        {{ form.target_date }}
+                        <div class="errors">
+                            {{ form.target_date.errors }}
+                        </div>
+                    </div>
+
+                    <div class="field full">
+                        <label for="{{ form.description.id_for_label }}">
+                            Description
+                        </label>
+                        {{ form.description }}
+                        <div class="errors">
+                            {{ form.description.errors }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        {% if editing %}
+                            Update Goal
+                        {% else %}
+                            Add Financial Goal
+                        {% endif %}
+                    </button>
+
+                    {% if editing %}
+                        <a href="{% url 'financial_goals' %}"
+                           class="btn btn-cancel">
+                            Cancel
+                        </a>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+
+        <!-- GOALS LIST -->
+        <section class="panel">
+            <h2>My Financial Goals</h2>
+
+            {% if goals %}
+                <div class="goal-grid">
+
+                    {% for goal in goals %}
+                        <article class="goal-card">
+
+                            <h3>🎯 {{ goal.goal_name }}</h3>
+
+                            <p class="goal-description">
+                                {% if goal.description %}
+                                    {{ goal.description }}
+                                {% else %}
+                                    No description provided.
+                                {% endif %}
+                            </p>
+
+                            <div class="amount-row">
+                                <span class="amount-label">
+                                    Target Amount
+                                </span>
+                                <span class="amount-value">
+                                    ₹{{ goal.target_amount|floatformat:2 }}
+                                </span>
+                            </div>
+
+                            <div class="amount-row">
+                                <span class="amount-label">
+                                    Current Savings
+                                </span>
+                                <span class="amount-value">
+                                    ₹{{ goal.current_amount|floatformat:2 }}
+                                </span>
+                            </div>
+
+                            <div class="amount-row">
+                                <span class="amount-label">
+                                    Remaining
+                                </span>
+                                <span class="amount-value">
+                                    ₹{{ goal.remaining_amount|floatformat:2 }}
+                                </span>
+                            </div>
+
+                            <div class="amount-row">
+                                <span class="amount-label">
+                                    Target Date
+                                </span>
+                                <span class="amount-value">
+                                    {{ goal.target_date|date:"d M Y" }}
+                                </span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div
+                                    class="progress-fill"
+                                    style="width: {{ goal.progress_percentage }}%;"
+                                ></div>
+                            </div>
+
+                            <p class="progress-text">
+                                {{ goal.progress_percentage|floatformat:1 }}%
+                                completed
+                            </p>
+
+                            <div class="goal-actions">
+
+                                <a
+                                    href="{% url 'edit_financial_goal' goal.id %}"
+                                    class="btn btn-edit"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'delete_financial_goal' goal.id %}"
+                                    onsubmit="return confirm('Are you sure you want to delete this financial goal?');"
+                                >
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        class="btn btn-delete"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </article>
+                    {% endfor %}
+
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No financial goals yet</h3>
+                    <p>
+                        Create your first financial goal using the form above.
+                    </p>
+                    <p>
+                        Example: Save ₹25,000 to purchase a new phone.
+                    </p>
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- BACK BUTTON -->
+        <div class="back-area">
+            <a href="{% url 'personal_finance' %}" class="back-link">
+                ← Back to Personal Finance
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Money Tracker. Manage your money wisely.</p>
+    </footer>
+
+</body>
+</html>

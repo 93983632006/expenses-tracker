@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Tracker - Login</title>
+
+    <style>
+        /* 1. General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #0b1b33;
+            min-height: 100vh;
+        }
+
+        /* 2. Header */
+        .top-header {
+            width: 100%;
+            height: 85px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5edf5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* 3. Logo */
+        .logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #173f9f, #1469e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 6px 18px rgba(26, 91, 210, 0.25);
+            overflow: hidden;
+        }
+
+        .logo-symbol {
+            position: relative;
+            z-index: 2;
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .brand-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0b1b33;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1674d1;
+            margin-top: 2px;
+        }
+
+        /* 4. Navigation */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+        }
+
+        .nav a {
+            position: relative;
+            text-decoration: none;
+            color: #344861;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.25s ease,
+                        transform 0.25s ease,
+                        background-color 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .nav a:hover {
+            color: #1469e8;
+            transform: translateY(-2px);
+        }
+
+        /* Animated underline */
+        .nav a:not(.nav-button)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 2px;
+            background: #1469e8;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .nav a:not(.nav-button):hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-button {
+            padding: 12px 25px;
+            border: 1px solid #d8e5f1;
+            border-radius: 28px;
+            color: #17283f !important;
+            background: white;
+        }
+
+        .nav .nav-button:hover {
+            background: linear-gradient(135deg, #173f9f, #1469e8);
+            color: #ffffff !important;
+            border-color: transparent;
+            box-shadow: 0 7px 18px rgba(26, 91, 210, 0.22);
+        }
+
+        /* 5. Hero Section */
+        .login-hero {
+            min-height: 365px;
+            background: linear-gradient(135deg, #eefaff, #e9f9fb);
+            border-bottom: 1px solid #dcecf4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-label {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #126de1;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero-content h2 {
+            font-size: 58px;
+            line-height: 1.1;
+            color: #081a32;
+            margin-bottom: 20px;
+            font-weight: 800;
+            animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            line-height: 1.5;
+            color: #40566e;
+            max-width: 750px;
+            margin: auto;
+            animation: fadeInUp 0.7s ease-out 0.32s both;
+        }
+
+        /* 6. Login Section */
+        .login-section {
+            background: #ffffff;
+            padding: 115px 20px 120px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 7. Login Card */
+        .login-card {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border: 1px solid #dce9f3;
+            border-radius: 32px;
+            padding: 45px 40px;
+            box-shadow: 0 20px 45px rgba(28, 86, 130, 0.12);
+            animation: slideUp 0.75s ease-out 0.15s both;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 55px rgba(28, 86, 130, 0.16);
+        }
+
+        .login-card h3 {
+            font-size: 28px;
+            color: #0b1b33;
+            margin-bottom: 10px;
+        }
+
+        .login-description {
+            color: #657991;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* 8. Error Message */
+        .error-message {
+            background: #fff0f0;
+            border: 1px solid #ffcaca;
+            color: #c62828;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* 9. Form Fields */
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #14263d;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 56px;
+            border: 1px solid #d8e5f0;
+            border-radius: 12px;
+            background: #eaf2fd;
+            padding: 0 17px;
+            font-size: 16px;
+            color: #0b1b33;
+            outline: none;
+            transition: border-color 0.25s ease,
+                        background-color 0.25s ease,
+                        box-shadow 0.25s ease,
+                        transform 0.25s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #8293a8;
+        }
+
+        .form-group input:focus {
+            border-color: #2671e9;
+            background: #f5f9ff;
+            box-shadow: 0 0 0 3px rgba(38, 113, 233, 0.10);
+            transform: translateY(-1px);
+        }
+
+        /* 10. Login Button */
+        .login-button {
+            width: 100%;
+            height: 56px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #2057df, #0c9cb5);
+            background-size: 200% 100%;
+            background-position: 0 0;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+            box-shadow: 0 12px 25px rgba(25, 113, 205, 0.22);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        background-position 0.4s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            background-position: 100% 0;
+            box-shadow: 0 16px 30px rgba(25, 113, 205, 0.30);
+        }
+
+        .login-button:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        /* 11. Register Link */
+        .register-section {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 23px;
+            border-top: 1px solid #e5edf4;
+            color: #687b91;
+            font-size: 15px;
+        }
+
+        .register-section a {
+            color: #126de1;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 4px;
+            transition: color 0.25s ease;
+        }
+
+        .register-section a:hover {
+            color: #0c9cb5;
+            text-decoration: underline;
+        }
+
+        /* Keyboard focus visibility */
+        .login-button:focus-visible,
+        .nav a:focus-visible,
+        .register-section a:focus-visible {
+            outline: 3px solid rgba(38, 113, 233, 0.45);
+            outline-offset: 4px;
+        }
+
+        /* 12. Footer */
+        footer {
+            background: #0b1b2f;
+            color: white;
+            padding: 65px 7% 25px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+            gap: 55px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #173f9f, #1469e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            transform: translateY(-3px) rotate(-3deg);
+            box-shadow: 0 10px 24px rgba(26, 91, 210, 0.3);
+        }
+
+        .footer-brand-name {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .footer-brand-name span {
+            display: block;
+            color: #3e9ae8;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .footer-description {
+            color: #95a7bd;
+            line-height: 1.7;
+            max-width: 310px;
+            font-size: 15px;
+        }
+
+        .footer-column h4 {
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #98a9bd;
+            text-decoration: none;
+            margin-bottom: 17px;
+            font-size: 15px;
+            transition: color 0.25s ease,
+                        transform 0.25s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-column p {
+            color: #98a9bd;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 55px auto 0;
+            padding-top: 25px;
+            border-top: 1px solid #203249;
+            display: flex;
+            justify-content: space-between;
+            color: #71849b;
+            font-size: 14px;
+        }
+
+        /* 13. Keyframe Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-4px);
+            }
+            75% {
+                transform: translateX(4px);
+            }
+        }
+
+        /* 14. Page-Load and Hover Animations */
+        .top-header {
+            animation: slideDown 0.65s ease-out both;
+        }
+
+        .logo {
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-3px) rotate(-3deg);
+            box-shadow: 0 10px 24px rgba(26, 91, 210, 0.3);
+        }
+
+        /* 15. Responsive Design */
+        @media (max-width: 850px) {
+            .top-header {
+                padding: 15px 5%;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .hero-content h2 {
+                font-size: 43px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .top-header {
+                height: 75px;
+            }
+
+            .brand-text h1 {
+                font-size: 18px;
+            }
+
+            .brand-text span {
+                font-size: 9px;
+            }
+
+            .logo {
+                width: 45px;
+                height: 45px;
+            }
+
+            .login-hero {
+                min-height: 300px;
+                padding: 50px 20px;
+            }
+
+            .hero-content h2 {
+                font-size: 38px;
+            }
+
+            .hero-label {
+                margin-bottom: 20px;
+            }
+
+            .login-section {
+                padding: 65px 18px;
+            }
+
+            .login-card {
+                padding: 32px 24px;
+                border-radius: 22px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* 16. Accessibility: Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="brand">
+            <div class="logo">
+                <span class="logo-symbol">₹</span>
+            </div>
+
+            <div class="brand-text">
+                <h1>Money Tracker</h1>
+                <span>PERSONAL FINANCE</span>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">Analytics</a>
+            <a href="#">About</a>
+            <a href="{% url 'register' %}" class="nav-button">Register</a>
+        </nav>
+    </header>
+
+    <!-- LOGIN HERO -->
+    <section class="login-hero">
+        <div class="hero-content">
+            <div class="hero-label">ACCOUNT</div>
+
+            <h2>Log in</h2>
+
+            <p>
+                Access your Money Tracker dashboard
+                to manage and monitor your daily expenses.
+            </p>
+        </div>
+    </section>
+
+    <!-- LOGIN FORM -->
+    <section class="login-section">
+        <div class="login-card">
+
+            <h3>Welcome Back</h3>
+
+            <p class="login-description">
+                Login to access your personal expense dashboard.
+            </p>
+
+            <!-- Django Login Form -->
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="error-message">
+                        Invalid username or password.
+                        Please check your details and try again.
+                    </div>
+                {% endif %}
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+
+                    <input
+                        type="text"
+                        id="id_username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="id_password">Password</label>
+
+                    <input
+                        type="password"
+                        id="id_password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <!-- Redirect URL -->
+                {% if next %}
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ next }}"
+                    >
+                {% endif %}
+
+                <!-- Login Button -->
+                <button type="submit" class="login-button">
+                    Log in
+                </button>
+            </form>
+
+            <!-- Register Link -->
+            <div class="register-section">
+                New here?
+                <a href="{% url 'register' %}">Create an account</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+
+            <!-- Brand -->
+            <div>
+                <div class="footer-brand">
+                    <div class="footer-logo">₹</div>
+
+                    <div class="footer-brand-name">
+                        MONEY TRACKER
+                        <span>PERSONAL FINANCE</span>
+                    </div>
+                </div>
+
+                <p class="footer-description">
+                    Simple and smart expense tracking
+                    to help you manage your daily
+                    spending and understand your
+                    financial habits.
+                </p>
+            </div>
+
+            <!-- Features -->
+            <div class="footer-column">
+                <h4>Features</h4>
+                <a href="#">Expense Tracking</a>
+                <a href="#">Categories</a>
+                <a href="#">Analytics</a>
+                <a href="#">Monthly Reports</a>
+            </div>
+
+            <!-- Account -->
+            <div class="footer-column">
+                <h4>Account</h4>
+                <a href="#">Dashboard</a>
+                <a href="#">My Expenses</a>
+                <a href="#">Profile</a>
+                <a href="{% url 'register' %}">Create Account</a>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-column">
+                <h4>Money Tracker</h4>
+                <p>Track your spending.</p>
+                <p>Manage your money.</p>
+                <p>Understand your expenses.</p>
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div>© 2026 Money Tracker. All rights reserved.</div>
+            <div>Privacy · Terms</div>
+        </div>
+    </footer>
+
+</body>
+</html>

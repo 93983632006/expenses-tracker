@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Tracker - Register</title>
+
+    <style>
+        /* 1. RESET AND GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #eef8ff 0%,
+                #f8fcff 50%,
+                #eaf8ff 100%
+            );
+            color: #09213d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: pageFadeIn 0.7s ease-out both;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 540px;
+            animation: containerEnter 0.75s ease-out both;
+        }
+
+        /* 2. LOGO HEADER */
+        .logo-header {
+            background: #ffffff;
+            border: 1px solid #d7e7f5;
+            border-radius: 22px;
+            padding: 20px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 8px 25px rgba(20, 90, 140, 0.08);
+            animation: slideDown 0.7s ease-out 0.08s both;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .logo-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(20, 90, 140, 0.13);
+            border-color: #b8d7f1;
+        }
+
+        /* 3. MONEY TRACKER LOGO */
+        .logo-box {
+            width: 78px;
+            height: 78px;
+            min-width: 78px;
+            background: linear-gradient(145deg, #ffffff, #edf6ff);
+            border: 3px solid #1264d9;
+            border-radius: 18px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 18px rgba(30, 100, 220, 0.18);
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .logo-header:hover .logo-box {
+            transform: rotate(-4deg) scale(1.04);
+            box-shadow: 0 10px 24px rgba(30, 100, 220, 0.25);
+        }
+
+        .logo-inner {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #2563eb, #087fbf);
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid #ffffff;
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .logo-header:hover .logo-inner {
+            transform: scale(1.04);
+            filter: brightness(1.08);
+        }
+
+        .rupee-symbol {
+            color: #ffffff;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1;
+            font-family: Arial, sans-serif;
+        }
+
+        .logo-star {
+            position: absolute;
+            top: 4px;
+            right: 5px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* 4. BRAND NAME */
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #071c38;
+            margin-bottom: 5px;
+            transition: color 0.25s ease;
+        }
+
+        .logo-header:hover .brand-name h1 {
+            color: #1264d9;
+        }
+
+        .brand-name p {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #0783ce;
+        }
+
+        /* 5. REGISTRATION CARD */
+        .register-card {
+            background: #ffffff;
+            border: 1px solid #d7e7f5;
+            border-radius: 22px;
+            padding: 38px;
+            box-shadow: 0 12px 35px rgba(20, 90, 140, 0.10);
+            animation: cardEnter 0.8s ease-out 0.12s both;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .register-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 42px rgba(20, 90, 140, 0.15);
+            border-color: #c5def3;
+        }
+
+        /* 6. REGISTRATION TITLE */
+        .register-title {
+            margin-bottom: 30px;
+        }
+
+        .register-title h2 {
+            font-size: 28px;
+            color: #09213d;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.6s ease-out 0.25s both;
+        }
+
+        .register-title p {
+            font-size: 16px;
+            color: #637994;
+            line-height: 1.5;
+            animation: fadeInUp 0.6s ease-out 0.35s both;
+        }
+
+        /* 7. FORM GROUPS */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #09213d;
+            margin-bottom: 9px;
+        }
+
+        /* 8. INPUT FIELDS */
+        .form-group input {
+            width: 100%;
+            height: 58px;
+            padding: 0 17px;
+            background: #e9f1ff;
+            border: 1px solid #d1e1f5;
+            border-radius: 11px;
+            color: #10243e;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.25s ease,
+                        background-color 0.25s ease,
+                        box-shadow 0.25s ease,
+                        transform 0.25s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #7d91aa;
+        }
+
+        .form-group input:hover {
+            border-color: #9fc6ee;
+        }
+
+        .form-group input:focus {
+            background: #f3f8ff;
+            border-color: #168ad0;
+            box-shadow: 0 0 0 3px rgba(22, 138, 208, 0.12);
+            transform: translateY(-1px);
+        }
+
+        /* 9. HELP TEXT */
+        .help-text {
+            display: block;
+            margin-top: 7px;
+            font-size: 13px;
+            color: #71849b;
+            transition: color 0.25s ease;
+        }
+
+        .form-group:focus-within .help-text {
+            color: #1264d9;
+        }
+
+        /* 10. ERROR MESSAGES */
+        .error-message {
+            background: #fff1f1;
+            border: 1px solid #f0bcbc;
+            color: #c0392b;
+            border-radius: 9px;
+            padding: 13px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: errorAppear 0.45s ease-out both;
+        }
+
+        .errorlist {
+            list-style: none;
+            margin-top: 7px;
+            color: #d33b3b;
+            font-size: 13px;
+            animation: errorAppear 0.45s ease-out both;
+        }
+
+        /* 11. CREATE ACCOUNT BUTTON */
+        .register-button {
+            width: 100%;
+            height: 58px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #2864e8, #0796b5);
+            background-size: 200% 100%;
+            background-position: 0 0;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(35, 105, 220, 0.25);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease,
+                        background-position 0.4s ease;
+        }
+
+        .register-button:hover {
+            background-position: 100% 0;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 32px rgba(35, 105, 220, 0.34);
+        }
+
+        .register-button:active {
+            transform: translateY(0) scale(0.99);
+            box-shadow: 0 6px 15px rgba(35, 105, 220, 0.22);
+        }
+
+        /* 12. LOGIN LINK */
+        .login-section {
+            text-align: center;
+            margin-top: 27px;
+            padding-top: 22px;
+            border-top: 1px solid #dce8f3;
+            color: #6c8099;
+            font-size: 16px;
+        }
+
+        .login-section a {
+            display: inline-block;
+            color: #087fca;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 5px;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .login-section a:hover {
+            color: #075da8;
+            text-decoration: underline;
+            transform: translateY(-1px);
+        }
+
+        /* 13. KEYBOARD ACCESSIBILITY */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid rgba(22, 138, 208, 0.35);
+            outline-offset: 3px;
+        }
+
+        /* 14. ANIMATION KEYFRAMES */
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes containerEnter {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes errorAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-5px);
+            }
+            70% {
+                transform: translateX(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 15. RESPONSIVE DESIGN */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .logo-header {
+                padding: 18px;
+                border-radius: 18px;
+                gap: 15px;
+            }
+
+            .logo-box {
+                width: 65px;
+                height: 65px;
+                min-width: 65px;
+            }
+
+            .logo-inner {
+                width: 50px;
+                height: 50px;
+            }
+
+            .rupee-symbol {
+                font-size: 28px;
+            }
+
+            .logo-star {
+                font-size: 15px;
+            }
+
+            .brand-name h1 {
+                font-size: 23px;
+            }
+
+            .brand-name p {
+                font-size: 11px;
+                letter-spacing: 3px;
+            }
+
+            .register-card {
+                padding: 27px 20px;
+                border-radius: 18px;
+            }
+
+            .register-title h2 {
+                font-size: 25px;
+            }
+        }
+
+        /* 16. REDUCED MOTION ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- MONEY TRACKER LOGO HEADER -->
+        <div class="logo-header">
+
+            <div class="logo-box">
+                <div class="logo-inner">
+                    <span class="rupee-symbol">₹</span>
+                    <span class="logo-star">★</span>
+                </div>
+            </div>
+
+            <div class="brand-name">
+                <h1>Money Tracker</h1>
+                <p>PERSONAL FINANCE</p>
+            </div>
+
+        </div>
+
+        <!-- REGISTRATION CARD -->
+        <div class="register-card">
+
+            <div class="register-title">
+                <h2>Create Account</h2>
+                <p>
+                    Create your account to start tracking your expenses.
+                </p>
+            </div>
+
+            <!-- DJANGO REGISTRATION FORM -->
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="error-message">
+                        Please correct the errors below and try again.
+                    </div>
+                {% endif %}
+
+                <!-- USERNAME -->
+                <div class="form-group">
+
+                    <label for="id_username">Username</label>
+
+                    <input
+                        type="text"
+                        id="id_username"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <span class="help-text">
+                        Choose a unique username for your account.
+                    </span>
+
+                    {% if form.username.errors %}
+                        {{ form.username.errors }}
+                    {% endif %}
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="id_password1">Password</label>
+
+                    <input
+                        type="password"
+                        id="id_password1"
+                        name="password1"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    {% if form.password1.errors %}
+                        {{ form.password1.errors }}
+                    {% endif %}
+
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+
+                    <label for="id_password2">Confirm Password</label>
+
+                    <input
+                        type="password"
+                        id="id_password2"
+                        name="password2"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    {% if form.password2.errors %}
+                        {{ form.password2.errors }}
+                    {% endif %}
+
+                </div>
+
+                <!-- CREATE ACCOUNT BUTTON -->
+                <button type="submit" class="register-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- LOGIN LINK -->
+            <div class="login-section">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Money Tracker - Financial Analysis</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f9ff;
+            color: #102347;
+        }
+
+        header {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 15px rgba(0, 50, 120, 0.08);
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #087cf0;
+            font-weight: 600;
+        }
+
+        .hero {
+            padding: 45px 7%;
+            background: linear-gradient(120deg, #dff2ff, #ffffff);
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 45, 100, 0.07);
+            border-bottom: 5px solid #1688f8;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-card.income {
+            border-bottom-color: #22c55e;
+        }
+
+        .summary-card.expenses {
+            border-bottom-color: #ef4444;
+        }
+
+        .summary-card.balance {
+            border-bottom-color: #087cf0;
+        }
+
+        .summary-card.rate {
+            border-bottom-color: #8b5cf6;
+        }
+
+        .summary-card p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .summary-card h3 {
+            font-size: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 26px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 45, 100, 0.07);
+            margin-bottom: 30px;
+        }
+
+        .panel h2 {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f7ff;
+            color: #334155;
+        }
+
+        td.amount {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .category-bar {
+            margin-bottom: 22px;
+        }
+
+        .category-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 12px;
+            border-radius: 20px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #8b5cf6;
+            border-radius: 20px;
+        }
+
+        .budget-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .budget-item {
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .budget-item h3 {
+            margin-bottom: 10px;
+        }
+
+        .budget-item p {
+            margin-bottom: 8px;
+            color: #64748b;
+        }
+
+        .budget-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .budget-fill {
+            height: 100%;
+            background: #22c55e;
+        }
+
+        .budget-fill.over {
+            background: #ef4444;
+        }
+
+        .back-area {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 10px;
+            background: #087cf0;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 1000px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">₹ Money Tracker</div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'personal_finance' %}">Personal Finance</a>
+            <a href="{% url 'income' %}">Income</a>
+            <a href="{% url 'budgeting' %}">Budgeting</a>
+            <a href="{% url 'savings' %}">Savings</a>
+            <a href="{% url 'financial_goals' %}">Financial Goals</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>📈 Financial Analysis</h1>
+        <p>
+            Understand your income, spending habits, financial balance,
+            and progress toward your financial goals.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <!-- SUMMARY CARDS -->
+        <section class="section">
+            <h2>Financial Overview</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-card income">
+                    <p>Total Income</p>
+                    <h3>₹{{ total_income|floatformat:2 }}</h3>
+                </div>
+
+                <div class="summary-card expenses">
+                    <p>Total Expenses</p>
+                    <h3>₹{{ total_expenses|floatformat:2 }}</h3>
+                </div>
+
+                <div class="summary-card balance">
+                    <p>Net Balance</p>
+                    <h3>₹{{ net_balance|floatformat:2 }}</h3>
+                </div>
+
+                <div class="summary-card rate">
+                    <p>Savings Rate</p>
+                    <h3>{{ savings_rate|floatformat:1 }}%</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY ANALYSIS -->
+        <section class="panel">
+            <h2>Expenses by Category</h2>
+
+            {% if category_expenses %}
+                {% for item in category_expenses %}
+                    <div class="category-bar">
+
+                        <div class="category-heading">
+                            <strong>{{ item.category }}</strong>
+
+                            <span>
+                                ₹{{ item.total|floatformat:2 }}
+                            </span>
+                        </div>
+
+                        <div class="bar-track">
+                            <div
+                                class="bar-fill"
+                                style="width: {% widthratio item.total total_expenses 100 %}%;"
+                            ></div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty">
+                    No expense records are available for analysis yet.
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- MONTHLY INCOME -->
+        <section class="panel">
+            <h2>Monthly Income</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Total Income</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in monthly_income %}
+                            <tr>
+                                <td>{{ item.month|date:"F Y" }}</td>
+                                <td class="amount">
+                                    ₹{{ item.total|floatformat:2 }}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="2" class="empty">
+                                    No income records available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MONTHLY EXPENSES -->
+        <section class="panel">
+            <h2>Monthly Expenses</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Total Expenses</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in monthly_expenses %}
+                            <tr>
+                                <td>{{ item.month|date:"F Y" }}</td>
+                                <td class="amount">
+                                    ₹{{ item.total|floatformat:2 }}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="2" class="empty">
+                                    No expense records available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BUDGET ANALYSIS -->
+        <section class="panel">
+            <h2>Budget Analysis</h2>
+
+            {% if budgets %}
+                <div class="budget-list">
+
+                    {% for budget in budgets %}
+                        <div class="budget-item">
+
+                            <h3>{{ budget.category }}</h3>
+
+                            <p>
+                                Monthly limit:
+                                ₹{{ budget.monthly_limit|floatformat:2 }}
+                            </p>
+
+                            <p>
+                                Budget month:
+                                {{ budget.month|date:"F Y" }}
+                            </p>
+
+                            <p>
+                                Compare this limit with the expenses
+                                for the same category and month.
+                            </p>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% else %}
+                <div class="empty">
+                    No budgets available. Add a budget to review your limits.
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- BACK BUTTON -->
+        <div class="back-area">
+            <a href="{% url 'personal_finance' %}" class="back-button">
+                ← Back to Personal Finance
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Money Tracker. Manage your money wisely.</p>
+    </footer>
+
+</body>
+</html>
